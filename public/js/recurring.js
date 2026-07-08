@@ -42,12 +42,16 @@ function updateFrequencyView() {
     document.getElementById('weeklyOptions').classList.add('d-none');
     document.getElementById('monthlyOptions').classList.add('d-none');
     document.getElementById('yearlyOptions').classList.add('d-none');
+    document.getElementById('dailyOptions').classList.add('d-none');
     if (val === 'weekly')
         document.getElementById('weeklyOptions').classList.remove('d-none');
     if (val === 'monthly')
         document.getElementById('monthlyOptions').classList.remove('d-none');
     if (val === 'yearly')
         document.getElementById('yearlyOptions').classList.remove('d-none');
+    if (val === 'daily')
+        document.getElementById('dailyOptions').classList.remove('d-none');
+    else document.getElementById('timeOfDay').value = '';
 }
 freqRadios.forEach((r) => r.addEventListener('change', updateFrequencyView));
 document.getElementById('addTaskBtn').addEventListener('click', () => {
