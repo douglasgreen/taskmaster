@@ -167,7 +167,7 @@ final readonly class TaskProcessor
 
         $details = 'Reminder sent by TaskMaster';
         if ($taskUrl !== '') {
-            $details .= PHP_EOL . PHP_EOL . 'See ' . $taskUrl;
+            $details .= PHP_EOL . PHP_EOL . $taskUrl;
         }
 
         $today = date('Y-m-d');
