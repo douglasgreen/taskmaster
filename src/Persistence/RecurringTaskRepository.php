@@ -34,8 +34,9 @@ final readonly class RecurringTaskRepository
      */
     public function search(string $term): array
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM recurring_tasks WHERE title LIKE ? ORDER BY title ASC');
-        $stmt->execute(['%' . $term . '%']);
+        $searchTerm = '%' . $term . '%';
+        $stmt = $this->pdo->prepare('SELECT * FROM recurring_tasks WHERE title LIKE ? OR details LIKE ? ORDER BY title ASC');
+        $stmt->execute([$searchTerm, $searchTerm]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
     }
 
